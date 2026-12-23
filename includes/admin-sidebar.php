@@ -1,0 +1,107 @@
+
+<?php
+
+$currentPage = basename($_SERVER['PHP_SELF']);
+
+?>
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <a href="<?= BASE_URL ?>admin/dashboard.php"
+       class="sidebar-brand">
+
+        <i class="bi bi-heart-fill"></i>
+        Flood<span>Care</span>
+
+    </a>
+
+    <p class="sidebar-label">ADMIN PANEL</p>
+
+    <nav class="sidebar-menu">
+
+        <a href="<?= BASE_URL ?>admin/dashboard.php"
+           class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">
+
+            <i class="bi bi-grid"></i>
+            Dashboard
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/relief-centres.php"
+           class="<?= in_array($currentPage, [
+               'relief-centres.php',
+               'add-centre.php',
+               'edit-centre.php'
+           ]) ? 'active' : '' ?>">
+
+            <i class="bi bi-geo-alt"></i>
+            Relief Centres
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/food-requests.php">
+
+            <i class="bi bi-box-seam"></i>
+            Food Requests
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/donations.php">
+
+            <i class="bi bi-heart"></i>
+            Donations
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/distributions.php">
+
+            <i class="bi bi-truck"></i>
+            Distributions
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/users.php">
+
+            <i class="bi bi-people"></i>
+            Manage Users
+
+        </a>
+
+        <a href="<?= BASE_URL ?>admin/reports.php">
+
+            <i class="bi bi-bar-chart"></i>
+            Reports
+
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="<?= BASE_URL ?>index.php"
+           class="view-website">
+
+            <i class="bi bi-globe"></i>
+            View Website
+
+        </a>
+
+        <form method="POST"
+              action="<?= BASE_URL ?>logout.php">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="<?= htmlspecialchars(csrfToken()) ?>">
+
+            <button type="submit" class="logout-button">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

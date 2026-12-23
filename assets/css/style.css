@@ -1,0 +1,395 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+    --primary: #123654;
+    --secondary: #2563eb;
+    --accent: #f59e0b;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #475569;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.navbar-brand span,
+.navbar-brand i {
+    color: var(--secondary);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--primary);
+    margin: 0 8px;
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 10px 20px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-warning {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #123654,
+        #1e5282
+    );
+    padding: 100px 0 120px;
+    color: var(--white);
+}
+
+.hero-label {
+    display: inline-block;
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: #fbbf24;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.hero-visual {
+    text-align: center;
+    padding: 30px;
+}
+
+.hero-visual > i {
+    font-size: 120px;
+    color: #fbbf24;
+}
+
+.hero-visual h3 {
+    color: var(--white);
+    margin-top: 15px;
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.statistics {
+    background: var(--background);
+    padding: 40px 0;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card i {
+    font-size: 32px;
+    color: var(--secondary);
+}
+
+.stat-card h2 {
+    font-size: 42px;
+    margin: 12px 0 5px;
+}
+
+.stat-card p {
+    margin: 0;
+}
+
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.feature-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 35px 25px;
+    text-align: center;
+    height: 100%;
+    transition: transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    width: 75px;
+    height: 75px;
+    background: #eff6ff;
+    color: var(--secondary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin: 0 auto 24px;
+}
+
+
+/* =========================
+   SDG SECTION
+========================= */
+
+.sdg-section {
+    background: #dda63a;
+    padding: 65px 0;
+    color: var(--white);
+}
+
+.sdg-section h2 {
+    color: var(--white);
+}
+
+.sdg-section i {
+    font-size: 45px;
+}
+
+.sdg-section p {
+    max-width: 650px;
+    margin: 15px auto 0;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: var(--primary);
+    color: #cbd5e1;
+    padding: 60px 0 25px;
+}
+
+.footer h3,
+.footer h5 {
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.footer a {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: #fbbf24;
+}
+
+.footer hr {
+    margin: 30px 0;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 65px 0;
+        text-align: center;
+    }
+
+    .hero .d-flex {
+        justify-content: center;
+    }
+
+    .hero-visual > i {
+        font-size: 85px;
+    }
+
+    .section-padding {
+        padding: 55px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =========================
+   AUTHENTICATION PAGES
+========================= */
+
+.auth-section {
+    background: var(--background);
+    min-height: 75vh;
+    padding: 70px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.07);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading i {
+    font-size: 48px;
+    color: var(--secondary);
+}
+
+.auth-heading h2 {
+    font-size: 28px;
+    margin-top: 15px;
+}
+
+.auth-heading p {
+    color: #64748b;
+}
+
+.form-label {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.form-control {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 25px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.auth-bottom a {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-section {
+        padding: 40px 15px;
+    }
+
+}
