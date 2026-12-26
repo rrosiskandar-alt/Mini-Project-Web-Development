@@ -19,6 +19,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <nav class="sidebar-menu">
 
+        <!-- Dashboard -->
         <a href="<?= BASE_URL ?>admin/dashboard.php"
            class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">
 
@@ -27,11 +28,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         </a>
 
-        <a href="<?= BASE_URL ?>admin/relief-centres.php"
+        <!-- Relief Centres -->
+        <a href="<?= BASE_URL ?>admin/relief_centres.php"
            class="<?= in_array($currentPage, [
-               'relief-centres.php',
-               'add-centre.php',
-               'edit-centre.php'
+               'relief_centres.php',
+               'add_centre.php',
+               'edit_centre.php'
            ]) ? 'active' : '' ?>">
 
             <i class="bi bi-geo-alt"></i>
@@ -39,35 +41,48 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         </a>
 
-        <a href="<?= BASE_URL ?>admin/food-requests.php">
-
-            <i class="bi bi-box-seam"></i>
-            Food Requests
-
-        </a>
-
-        <a href="<?= BASE_URL ?>admin/donations.php">
+        <!-- Donations -->
+        <a href="<?= BASE_URL ?>admin/donations.php"
+           class="<?= in_array($currentPage, [
+               'donations.php',
+               'view_donation.php'
+           ]) ? 'active' : '' ?>">
 
             <i class="bi bi-heart"></i>
             Donations
 
         </a>
 
-        <a href="<?= BASE_URL ?>admin/distributions.php">
+        <!-- Food Requests -->
+        <a href="<?= BASE_URL ?>admin/food_requests.php"
+           class="<?= $currentPage === 'food_requests.php' ? 'active' : '' ?>">
+
+            <i class="bi bi-clipboard-check"></i>
+            Food Requests
+
+        </a>
+
+        <!-- Distributions -->
+        <a href="<?= BASE_URL ?>admin/distributions.php"
+           class="<?= $currentPage === 'distributions.php' ? 'active' : '' ?>">
 
             <i class="bi bi-truck"></i>
             Distributions
 
         </a>
 
-        <a href="<?= BASE_URL ?>admin/users.php">
+        <!-- Manage Users -->
+        <a href="<?= BASE_URL ?>admin/users.php"
+           class="<?= $currentPage === 'users.php' ? 'active' : '' ?>">
 
             <i class="bi bi-people"></i>
             Manage Users
 
         </a>
 
-        <a href="<?= BASE_URL ?>admin/reports.php">
+        <!-- Reports -->
+        <a href="<?= BASE_URL ?>admin/reports.php"
+           class="<?= $currentPage === 'reports.php' ? 'active' : '' ?>">
 
             <i class="bi bi-bar-chart"></i>
             Reports

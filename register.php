@@ -14,12 +14,14 @@ $error = "";
 $name = "";
 $email = "";
 $phone = "";
+$role = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
+    $role = $_POST['role'] ?? '';
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
@@ -45,6 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $error = "Please enter a valid phone number.";
 
+    } elseif (!in_array($role, ['donor', 'recipient'], true)) {
+
+        $error = "Please select a valid account role.";
+
     } elseif (strlen($password) < 8 || strlen($password) > 72) {
 
         $error = "Password must contain 8 to 72 bytes.";
@@ -61,9 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             PASSWORD_DEFAULT
         );
 
-        // All public registrations become donors
-        $role = "donor";
-
+        // Insert user into database
         $stmt = $conn->prepare(
             "INSERT INTO users
             (name, email, phone, password, role)
@@ -180,6 +184,34 @@ include __DIR__ . '/includes/header.php';
                        maxlength="20"
                        value="<?= htmlspecialchars($phone) ?>"
                        placeholder="Enter your phone number">
+
+            </div>
+
+            <!-- Account Role Selection -->
+            <div class="mb-3">
+
+                <label for="role" class="form-label">
+                    Register As
+                </label>
+
+                <select id="role"
+                        name="role"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select your role</option>
+
+                    <option value="donor"
+                        <?= $role === 'donor' ? 'selected' : '' ?>>
+                        Donor - I want to donate food
+                    </option>
+
+                    <option value="recipient"
+                        <?= $role === 'recipient' ? 'selected' : '' ?>>
+                        Recipient - I need food assistance
+                    </option>
+
+                </select>
 
             </div>
 

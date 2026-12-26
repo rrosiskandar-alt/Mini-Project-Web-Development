@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('BASE_URL', '/BCI2323/FloodCare/');
+define('BASE_URL', '/Mini-Project-Web-Development/');
 
 // Check whether user is logged in
 function isLoggedIn() {
@@ -31,13 +31,16 @@ function redirectDashboard() {
             header("Location: " . BASE_URL . "donor/dashboard.php");
             break;
 
+        case 'recipient':
+            header("Location: " . BASE_URL . "recipient/dashboard.php");
+            break;
+
         default:
             header("Location: " . BASE_URL . "login.php");
     }
 
     exit;
 }
-
 // Protect pages based on user role
 function requireRole($role) {
 

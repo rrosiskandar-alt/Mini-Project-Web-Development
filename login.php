@@ -151,6 +151,18 @@ include __DIR__ . '/includes/header.php';
 
         </form>
 
+
+<div class="text-center mt-3">
+    <p>OR</p>
+
+    <a href="google_login.php"
+       class="btn btn-outline-dark w-100">
+        <i class="bi bi-google"></i>
+        Continue with Google
+    </a>
+</div>
+
+
         <p class="auth-bottom">
 
             Don't have an account?

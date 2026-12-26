@@ -16,9 +16,7 @@ $baseUrl = BASE_URL;
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>
-        <?= htmlspecialchars($pageTitle) ?>
-    </title>
+    <title><?= htmlspecialchars($pageTitle) ?></title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -39,19 +37,17 @@ $baseUrl = BASE_URL;
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light
-            bg-white sticky-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
 
     <div class="container">
 
-        <a class="navbar-brand"
-           href="<?= $baseUrl ?>index.php">
-
+        <!-- Logo -->
+        <a class="navbar-brand" href="<?= $baseUrl ?>index.php">
             <i class="bi bi-heart-fill"></i>
             Flood<span>Care</span>
-
         </a>
 
+        <!-- Mobile Menu -->
         <button class="navbar-toggler"
                 type="button"
                 data-bs-toggle="collapse"
@@ -64,98 +60,92 @@ $baseUrl = BASE_URL;
 
         </button>
 
-        <div class="collapse navbar-collapse"
-             id="mainNavbar">
+        <div class="collapse navbar-collapse" id="mainNavbar">
 
+            <!-- Navigation -->
             <ul class="navbar-nav mx-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="<?= $baseUrl ?>index.php">
+                    <a class="nav-link" href="<?= $baseUrl ?>index.php">
                         Home
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="<?= $baseUrl ?>about.php">
+                    <a class="nav-link" href="<?= $baseUrl ?>about.php">
                         About Us
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link"
-                       href="<?= $baseUrl ?>relief-centres.php">
-                        Relief Centres
-                    </a>
-                </li>
+                <?php if (isLoggedIn()): ?>
 
-                <li class="nav-item">
-                    <a class="nav-link"
-                       href="<?= $baseUrl ?>food-requests.php">
-                        Food Requests
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="<?= $baseUrl ?>relief_centres.php">
+                            Relief Centres
+                        </a>
+                    </li>
+
+                    <?php if ($_SESSION['role'] === 'donor'): ?>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="<?= $baseUrl ?>donor/add_donation.php">
+                                Add Donation
+                            </a>
+                        </li>
+
+                    <?php endif; ?>
+
+                <?php endif; ?>
 
             </ul>
 
-            
-        <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- User Account -->
+            <div class="d-flex flex-wrap align-items-center gap-2">
 
-            <?php if (isLoggedIn()): ?>
+                <?php if (isLoggedIn()): ?>
 
-                <span class="me-2">
+                    <span class="me-2">
+                        <i class="bi bi-person-circle"></i>
+                        <?= htmlspecialchars($_SESSION['name']) ?>
+                    </span>
 
-                    <i class="bi bi-person-circle"></i>
+                    <a href="<?= $baseUrl . $_SESSION['role'] ?>/dashboard.php"
+                       class="btn btn-primary">
+                        Dashboard
+                    </a>
 
-                    <?= htmlspecialchars($_SESSION['name']) ?>
+                    <form method="POST"
+                          action="<?= $baseUrl ?>logout.php"
+                          class="m-0">
 
-                </span>
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="<?= htmlspecialchars(csrfToken()) ?>">
 
-                <a href="<?= $baseUrl . $_SESSION['role'] ?>/dashboard.php"
-                class="btn btn-primary">
+                        <button type="submit"
+                                class="btn btn-outline-danger">
+                            Logout
+                        </button>
 
-                    Dashboard
+                    </form>
 
-                </a>
+                <?php else: ?>
 
-                <form method="POST"
-                    action="<?= $baseUrl ?>logout.php"
-                    class="m-0">
+                    <a href="<?= $baseUrl ?>login.php"
+                       class="btn btn-outline-primary">
+                        Login
+                    </a>
 
-                    <input type="hidden"
-                        name="csrf_token"
-                        value="<?= htmlspecialchars(csrfToken()) ?>">
+                    <a href="<?= $baseUrl ?>register.php"
+                       class="btn btn-primary">
+                        Get Started
+                    </a>
 
-                    <button type="submit"
-                            class="btn btn-outline-danger">
+                <?php endif; ?>
 
-                        Logout
-
-                    </button>
-
-                </form>
-
-            <?php else: ?>
-
-                <a href="<?= $baseUrl ?>login.php"
-                class="btn btn-outline-primary">
-
-                    Login
-
-                </a>
-
-                <a href="<?= $baseUrl ?>register.php"
-                class="btn btn-primary">
-
-                    Get Started
-
-                </a>
-
-            <?php endif; ?>
-
-        </div>
-
+            </div>
 
         </div>
 

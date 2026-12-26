@@ -5,6 +5,7 @@
 
         <div class="row g-4">
 
+            <!-- About FloodCare -->
             <div class="col-lg-5">
 
                 <h3>FloodCare</h3>
@@ -21,21 +22,38 @@
 
             </div>
 
+            <!-- Quick Links -->
             <div class="col-lg-3">
 
                 <h5>Quick Links</h5>
 
-                <a href="<?= $baseUrl ?>index.php">Home</a>
-                <a href="<?= $baseUrl ?>about.php">About Us</a>
-                <a href="<?= $baseUrl ?>relief-centres.php">
-                    Relief Centres
+                <a href="<?= $baseUrl ?>index.php">
+                    Home
                 </a>
-                <a href="<?= $baseUrl ?>food-requests.php">
-                    Food Requests
+
+                <a href="<?= $baseUrl ?>about.php">
+                    About Us
                 </a>
+
+                <?php if (isLoggedIn()): ?>
+
+                    <a href="<?= $baseUrl ?>relief_centres.php">
+                        Relief Centres
+                    </a>
+
+                    <?php if ($_SESSION['role'] === 'donor'): ?>
+
+                        <a href="<?= $baseUrl ?>donor/add_donation.php">
+                            Add Donation
+                        </a>
+
+                    <?php endif; ?>
+
+                <?php endif; ?>
 
             </div>
 
+            <!-- Mission -->
             <div class="col-lg-4">
 
                 <h5>Our Mission</h5>

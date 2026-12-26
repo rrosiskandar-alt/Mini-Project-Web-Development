@@ -1,3 +1,4 @@
 .DS_Store
 __MACOSX/
 /floodcare.sql
+/config/google_config.php
