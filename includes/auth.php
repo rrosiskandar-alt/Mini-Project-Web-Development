@@ -15,7 +15,7 @@ function isLoggedIn() {
 // Redirect user to their dashboard
 function redirectDashboard() {
 
-    $role = $_SESSION['role'] ?? '';
+    $role = strtolower(trim($_SESSION['role'] ?? ''));
 
     switch ($role) {
 
@@ -36,7 +36,9 @@ function redirectDashboard() {
             break;
 
         default:
-            header("Location: " . BASE_URL . "login.php");
+            session_unset();
+            session_destroy();
+            header("Location: " . BASE_URL . "login.php?error=invalid_role");   
     }
 
     exit;
