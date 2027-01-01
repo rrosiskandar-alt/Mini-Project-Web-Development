@@ -12,18 +12,16 @@ $recipient_id = $_SESSION['user_id'];
 
 $stmt = $conn->prepare("
     SELECT
-        fr.request_id,
-        fr.requested_quantity,
-        fr.message,
-        fr.status,
-        fr.request_date,
-        d.food_name,
-        d.pickup_location
-    FROM food_requests fr
-    INNER JOIN donations d
-        ON fr.donation_id = d.donation_id
-    WHERE fr.recipient_id = ?
-    ORDER BY fr.request_date DESC
+        rr.request_id,
+        rr.requested_quantity,
+        rr.message,
+        rr.status,
+        rr.request_date,
+        COALESCE(NULLIF(rr.message, ''), CONCAT('Donation #', rr.donation_id)) AS food_name,
+        'Relief Centre (See details)' AS pickup_location
+    FROM recipient_requests rr
+    WHERE rr.recipient_id = ?
+    ORDER BY rr.request_date DESC
 ");
 
 $stmt->bind_param("i", $recipient_id);

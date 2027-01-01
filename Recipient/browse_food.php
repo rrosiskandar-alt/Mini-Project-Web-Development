@@ -12,56 +12,48 @@ $search = trim($_GET['search'] ?? '');
 $foodDonations = [];
 
 try {
-
     $sql = "
         SELECT
             d.donation_id,
-            d.food_name,
-            d.description,
+            COALESCE(NULLIF(d.notes, ''), CONCAT('Donation #', d.donation_id)) AS food_name,
+            d.notes AS description,
             d.quantity,
-            d.expiry_date,
-            d.pickup_location,
-            u.name AS donor_name
+            d.donation_date AS expiry_date,
+            'Relief Centre (See details)' AS pickup_location,
+            d.status,
+            COALESCE(u.name, 'Donor') AS donor_name
         FROM donations d
-        INNER JOIN users u ON d.donor_id = u.user_id
-        WHERE d.availability = 'available'
-        AND d.status = 'approved'
-        AND d.quantity > 0
-        AND (d.expiry_date IS NULL OR d.expiry_date >= CURDATE())
+        LEFT JOIN users u ON d.donor_id = u.user_id
+        WHERE d.status IN ('approved', 'delivered', 'pending')
+          AND d.quantity > 0
     ";
 
+    $params = [];
+    $types = '';
+
     if ($search !== '') {
-        $sql .= "
-            AND (
-                d.food_name LIKE ?
-                OR d.pickup_location LIKE ?
-            )
-        ";
+        $sql .= " AND (d.notes LIKE ? OR d.status LIKE ?)";
+        $like = '%' . $search . '%';
+        $params[] = $like;
+        $params[] = $like;
+        $types .= 'ss';
     }
 
     $sql .= " ORDER BY d.created_at DESC";
 
     $stmt = $conn->prepare($sql);
-
     if ($search !== '') {
-        $keyword = "%{$search}%";
-        $stmt->bind_param("ss", $keyword, $keyword);
+        $stmt->bind_param($types, ...$params);
     }
-
     $stmt->execute();
-
     $result = $stmt->get_result();
-
     while ($row = $result->fetch_assoc()) {
         $foodDonations[] = $row;
     }
-
-} catch (mysqli_sql_exception $e) {
-
-    error_log($e->getMessage());
+} catch (Throwable $e) {
     $error = "Unable to load available food donations.";
-
 }
+
 
 include __DIR__ . '/../includes/header.php';
 
