@@ -1,10 +1,9 @@
-
 <?php
 
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../../includes/auth.php';
 requireRole('admin');
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 $pageTitle = "FloodCare | Add Relief Centre";
 
@@ -29,13 +28,27 @@ $coordinators = $conn->query(
      ORDER BY name ASC"
 );
 
+$states = [
+    'Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan',
+    'Pahang', 'Perak', 'Perlis', 'Pulau Pinang', 'Sabah', 'Sarawak',
+    'Selangor', 'Terengganu', 'Kuala Lumpur', 'Labuan', 'Putrajaya'
+];
+
 // Process submitted form
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    foreach ($_POST as $field) {
+        if (!is_string($field)) {
+            http_response_code(400);
+            exit('Invalid form data.');
+        }
+    }
+
     $centreName = trim($_POST['centre_name'] ?? '');
     $state = trim($_POST['state'] ?? '');
     $district = trim($_POST['district'] ?? '');
+    $district = ucwords(strtolower(preg_replace('/\s+/', ' ', $district)), " -");
     $address = trim($_POST['address'] ?? '');
     $latitude = trim($_POST['latitude'] ?? '');
     $longitude = trim($_POST['longitude'] ?? '');
@@ -58,6 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $error = "Please fill in all required fields.";
 
+    } elseif (!in_array($state, $states, true)) {
+        $error = "Please select a valid state or federal territory.";
     } elseif (
         strlen($centreName) > 150 ||
         strlen($state) > 100 ||
@@ -198,7 +213,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash_success'] =
                 "Relief centre added successfully!";
 
-            header("Location: relief-centres.php");
+            header("Location: relief_centres.php", true, 303);
             exit;
 
         } catch (mysqli_sql_exception $e) {
@@ -211,7 +226,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include __DIR__ . '/../includes/admin-header.php';
+include __DIR__ . '/../../includes/admin-header.php';
 
 ?>
 
@@ -268,18 +283,16 @@ include __DIR__ . '/../includes/admin-header.php';
 
             <div class="col-md-6 mb-3">
 
-                <label class="form-label">
-                    State *
-                </label>
-
-                <input type="text"
-                       name="state"
-                       class="form-control"
-                       maxlength="100"
-                       value="<?= htmlspecialchars($state) ?>"
-                       placeholder="e.g. Pahang"
-                       required>
-
+                <label for="state" class="form-label">State / Federal Territory *</label>
+                <select id="state" name="state" class="form-select" required>
+                    <option value="">Select state or federal territory</option>
+                    <?php foreach ($states as $option): ?>
+                        <option value="<?= htmlspecialchars($option) ?>"
+                            <?= $state === $option ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($option) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
 
             <div class="col-md-6 mb-3">
@@ -462,7 +475,7 @@ include __DIR__ . '/../includes/admin-header.php';
 
         <div class="d-flex justify-content-end gap-2">
 
-            <a href="relief-centres.php"
+            <a href="relief_centres.php"
                class="btn btn-outline-secondary">
 
                 Cancel
@@ -473,7 +486,7 @@ include __DIR__ . '/../includes/admin-header.php';
                     class="btn btn-primary">
 
                 <i class="bi bi-check-circle"></i>
-                Save Relief Centre
+                Save
 
             </button>
 
@@ -483,4 +496,4 @@ include __DIR__ . '/../includes/admin-header.php';
 
 </div>
 
-<?php include __DIR__ . '/../includes/admin-footer.php'; ?>
+<?php include __DIR__ . '/../../includes/admin-footer.php'; ?>
