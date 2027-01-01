@@ -29,7 +29,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </a>
 
         <!-- Relief Centres -->
-        <a href="<?= BASE_URL ?>admin/relief_centres.php"
+        <a href="<?= BASE_URL ?>admin/centres/relief_centres.php"
            class="<?= in_array($currentPage, [
                'relief_centres.php',
                'add_centre.php',
@@ -72,8 +72,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </a>
 
         <!-- Manage Users -->
-        <a href="<?= BASE_URL ?>admin/users.php"
-           class="<?= $currentPage === 'users.php' ? 'active' : '' ?>">
+
+        <a href="<?= BASE_URL ?>admin/users/users.php"
+        class="<?= in_array($currentPage, [
+            'users.php',
+            'add-user.php',
+            'edit-user.php'
+        ], true) ? 'active' : '' ?>">
 
             <i class="bi bi-people"></i>
             Manage Users

@@ -128,7 +128,7 @@ include __DIR__ . '/../includes/admin-header.php';
 
     <div class="d-flex flex-wrap gap-3 mt-3">
 
-        <a href="add-centre.php"
+        <a href="centres/add-centre.php"
            class="btn btn-primary">
 
             <i class="bi bi-plus-circle"></i>
@@ -136,7 +136,7 @@ include __DIR__ . '/../includes/admin-header.php';
 
         </a>
 
-        <a href="relief-centres.php"
+        <a href="centres/relief_centres.php"
            class="btn btn-outline-primary">
 
             <i class="bi bi-geo-alt"></i>

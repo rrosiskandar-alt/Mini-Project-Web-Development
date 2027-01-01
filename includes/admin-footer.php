@@ -30,6 +30,33 @@
     });
 
 </script>
+<script>
+    // Automatically dismiss success notifications
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const alerts = document.querySelectorAll(
+            ".alert-success.alert-dismissible"
+        );
+
+        alerts.forEach(function (alert) {
+
+            setTimeout(function () {
+
+                if (alert.isConnected) {
+
+                    const notification =
+                        bootstrap.Alert.getOrCreateInstance(alert);
+
+                    notification.close();
+
+                }
+
+            }, 3000);
+
+        });
+
+    });
+</script>
 
 </body>
 </html>
