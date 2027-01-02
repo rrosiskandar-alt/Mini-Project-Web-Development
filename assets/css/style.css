@@ -393,3 +393,42 @@ a {
     }
 
 }
+
+
+/* =================================
+   COORDINATOR DASHBOARD
+================================= */
+
+.content-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.content-card h4 {
+    color: #123654;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.stat-card {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h2 {
+    color: #123654;
+    font-weight: 700;
+}
+
+.stat-card p {
+    color: #64748b;
+}
