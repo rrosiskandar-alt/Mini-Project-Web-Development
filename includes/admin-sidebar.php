@@ -42,7 +42,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </a>
 
         <!-- Donations -->
-        <a href="<?= BASE_URL ?>admin/donations.php"
+        <a href="<?= BASE_URL ?>admin/donations/donations.php"
            class="<?= in_array($currentPage, [
                'donations.php',
                'view_donation.php'
@@ -54,7 +54,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </a>
 
         <!-- Food Requests -->
-        <a href="<?= BASE_URL ?>admin/food_requests.php"
+        <a href="<?= BASE_URL ?>admin/requests/food_requests.php"
            class="<?= $currentPage === 'food_requests.php' ? 'active' : '' ?>">
 
             <i class="bi bi-clipboard-check"></i>
